@@ -750,9 +750,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
 <div id="siteMenu"><button class="x" id="siteClose" type="button">&#215;</button><ul><li><a data-i="0" href="index.html">1. Te doy mis ojos</a></li><li><a data-i="1" href="panel1.html">2. One Mood, One Pair of Eyes</a></li><li><a data-i="2" href="panel2.html">3. 乌鸦</a></li><li><a data-i="3" href="panel3.html">4. Light &amp; Fragments</a></li><li><a data-i="4" href="panel4.html">5. 暖梦</a></li><li><a class="cur" data-i="5" href="panel5.html">6. 水波纹</a></li><li><a data-i="6" href="panel6.html">7. Cold Snow</a></li></ul></div>
 <script>(function(){var m=document.getElementById('siteMenu');document.getElementById('siteOpen').onclick=function(){m.classList.add('on')};document.getElementById('siteClose').onclick=function(){m.classList.remove('on')};m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('on')});document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.remove('on')});})();
 (function(){var K='tdmo-lang';
-var T={zh:['Te doy mis ojos','一种心境，一双眼睛','乌鸦','光影与碎片','暖梦','水波纹','冷雪'],
+var T={zh:['Te doy mis ojos','同一种情绪，同一双眼睛','乌鸦','光影与碎片','暖梦','水波纹','冷雪'],
 en:['Te doy mis ojos','One Mood, One Pair of Eyes','The Raven','Light & Fragments','Warm Dreams','Water Ripples','Cold Snow'],
-es:['Te doy mis ojos','Un ánimo, un par de ojos','El cuervo','Luz y fragmentos','Sueños cálidos','Ondas de agua','Nieve fría']};
+es:['Te doy mis ojos','Un mismo clima, unos mismos ojos','El cuervo','Luz y fragmentos','Sueños cálidos','Ondas de agua','Nieve fría']};
 var bs=document.querySelectorAll('#sitenav .lb'),links=document.querySelectorAll('#siteMenu a[data-i]');
 function cur(){try{return localStorage.getItem(K)||'zh'}catch(e){return 'zh'}}
 function paint(){var l=cur(),i;for(i=0;i<bs.length;i++){bs[i].classList.toggle('on',bs[i].getAttribute('data-l')===l)}
