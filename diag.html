@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>触控诊断</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#111;color:#eee;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding:12px}
+  h1{font-size:15px;margin:0 0 8px}
+  .row{display:flex;justify-content:space-between;padding:7px 10px;border-radius:8px;background:#1c1c1c;margin-bottom:6px;font-variant-numeric:tabular-nums}
+  .k{color:#9a9a9a}
+  .v{font-weight:700;color:#7ee787}
+  .box{position:relative;height:210px;margin:10px 0;border:2px dashed #4b8;border-radius:10px;overflow:hidden}
+  iframe{width:100%;height:100%;border:0;display:block;background:#0b3}
+  .tip{font-size:12px;color:#9a9a9a;margin:6px 0}
+  .ua{font-size:11px;color:#777;word-break:break-all;margin-top:8px}
+</style>
+<h1>触控诊断 · touch test</h1>
+<p class="tip">① 在下面的绿色框里<strong>用手指划几下</strong>（框里是 iframe）<br>② 再到绿色框<strong>外面</strong>的黑色区域划几下<br>③ 把下面这几个数字念给我 / 截图发我</p>
+
+<div class="row"><span class="k">外层文档 touch 次数</span><span class="v" id="pt">0</span></div>
+<div class="row"><span class="k">外层文档 pointer 次数</span><span class="v" id="pp">0</span></div>
+<div class="row"><span class="k">iframe 内 touch 次数</span><span class="v" id="it">0</span></div>
+<div class="row"><span class="k">iframe 内 pointer 次数</span><span class="v" id="ip">0</span></div>
+
+<div class="box"><iframe id="f" srcdoc='<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:#0b3}div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:16px/1.4 Arial;text-align:center}</style><div>iframe 区域<br>在这里滑动</div>'></iframe></div>
+
+<p class="tip">顺便记录：触摸处理器是否被浏览器支持</p>
+<div class="row"><span class="k">ontouchstart</span><span class="v" id="os">?</span></div>
+<div class="row"><span class="k">maxTouchPoints</span><span class="v" id="mt">?</span></div>
+<div class="row"><span class="k">PointerEvent</span><span class="v" id="pe">?</span></div>
+<div class="row"><span class="k">innerWidth × innerHeight</span><span class="v" id="vp">?</span></div>
+<div class="row"><span class="k">devicePixelRatio</span><span class="v" id="dpr">?</span></div>
+<div class="ua" id="ua"></div>
+
+<script>
+  const c = { pt: 0, pp: 0, it: 0, ip: 0 };
+  const set = (id, v) => { document.getElementById(id).textContent = v; };
+
+  ['touchstart', 'touchmove'].forEach(n => addEventListener(n, () => { c.pt++; set('pt', c.pt); }, { passive: true }));
+  ['pointerdown', 'pointermove'].forEach(n => addEventListener(n, () => { c.pp++; set('pp', c.pp); }, { passive: true }));
+
+  const f = document.getElementById('f');
+  f.addEventListener('load', () => {
+    try {
+      const d = f.contentDocument || f.contentWindow.document;
+      ['touchstart', 'touchmove'].forEach(n => d.addEventListener(n, () => { c.it++; set('it', c.it); }, { passive: true }));
+      ['pointerdown', 'pointermove'].forEach(n => d.addEventListener(n, () => { c.ip++; set('ip', c.ip); }, { passive: true }));
+    } catch (e) {
+      set('it', 'blocked');
+    }
+  });
+
+  set('os', 'ontouchstart' in window ? 'yes' : 'no');
+  set('mt', navigator.maxTouchPoints);
+  set('pe', typeof PointerEvent);
+  set('vp', innerWidth + ' × ' + innerHeight);
+  set('dpr', devicePixelRatio);
+  document.getElementById('ua').textContent = navigator.userAgent;
+</script>
+</html>

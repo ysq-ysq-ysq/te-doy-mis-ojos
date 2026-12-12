@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Te doy mis ojos — dongxinyi1005</title>
+<meta name="claude:search" content="Cover page of a photography portfolio called Te doy mis ojos. A giant stylised eye drawn entirely in ASCII characters on International Klein Blue, with pink and lilac iris, curled lashes and orbiting text. The iris follows the cursor, the eye blinks, and clicking sends ripples through a field of characters. Also known as an ASCII art landing page.">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Cormorant+Garamond:ital,wght@1,300;1,500&family=Noto+Serif+SC:wght@300;500&family=DM+Mono:wght@300;400&display=swap">
+<style>
+:root{--klein:#002fa7;--deep:#001a73;--cream:#fff3f7;--pink:#ffb5d3;--lilac:#c9b8ff;--mist:#bcd0ff;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#0a3dc4 0%,var(--klein) 45%,var(--deep) 100%);color:var(--cream);font-family:"DM Mono",ui-monospace,Menlo,monospace;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,10,60,.55) 100%)}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block}
+.ui{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:22px clamp(16px,3.2vw,44px);pointer-events:none}
+.top,.bot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;font-size:11px;letter-spacing:.14em;color:var(--mist);opacity:.9}
+.top{align-items:flex-start}
+.brand{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(20px,2.4vw,30px);letter-spacing:.02em;color:var(--cream)}
+.brand i{color:var(--pink);font-style:normal;margin-left:.3em}
+.mid{margin-top:auto;text-align:center;display:flex;flex-direction:column;gap:.9em;align-items:center;margin-bottom:clamp(6px,2vh,20px)}
+.mid p{margin:0;font-family:"Noto Serif SC",serif;font-weight:500;font-size:clamp(14px,1.7vw,22px);text-shadow:0 0 3px rgba(0,16,90,.95),0 0 8px rgba(0,16,90,.85),0 0 18px rgba(0,16,90,.65);letter-spacing:.32em;text-indent:.32em;line-height:1.8;opacity:0;transform:translateY(10px);filter:blur(6px);animation:in 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+.mid p:nth-child(1){animation-delay:3.4s;color:var(--mist)}
+.mid p:nth-child(2){animation-delay:4.9s;color:var(--pink);font-weight:500;text-shadow:0 0 3px rgba(0,16,90,.95),0 0 8px rgba(0,16,90,.85),0 0 22px rgba(255,181,211,.5)}
+.mid p:nth-child(3){animation-delay:6.4s;color:var(--cream)}
+@keyframes in{to{opacity:1;transform:none;filter:none}}
+.dots{display:flex;gap:clamp(3px,.7vw,9px);justify-content:center;flex-wrap:wrap;margin-top:.6em;opacity:0;animation:in 1.4s 7.4s forwards}
+.dots span{font-size:11px;color:var(--lilac);animation:tw 3.2s ease-in-out infinite;display:inline-block}
+@keyframes tw{0%,100%{opacity:.18;transform:scale(.8)}50%{opacity:1;transform:scale(1.25);color:#fff}}
+.bot b{font-weight:400;color:var(--cream)}
+.top,.bot{text-shadow:0 0 8px rgba(0,16,90,.9)}
+.bot div:last-child{text-align:right}
+.hint{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 26px);font-size:10px;letter-spacing:.3em;color:var(--lilac);opacity:0;animation:in 1.2s 3s forwards}
+@media(max-width:640px){.top span,.hint{display:none}.bot{flex-direction:column;align-items:flex-start;gap:6px;font-size:10px}.bot div:last-child{text-align:left}.mid p{letter-spacing:.2em}}
+@media(prefers-reduced-motion:reduce){.mid p,.dots,.hint{animation-duration:.01s;animation-delay:0s}.dots span{animation:none;opacity:.7}}
+</style>
+<style id="merged-cleanup">#nv,#lg,#dg,.nv,.dial,button.nx{display:none!important}.frame img{display:none!important}.work-meta,.caption,.placeholder{display:none!important}body>header nav{display:none!important}#gallery-works article>div>div:first-child{display:none!important}#gallery-works .photo-frame-card+div{display:none!important}</style></head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="ui">
+  <div class="top"><div class="brand">Te doy mis ojos<i>✦</i></div><span>PHOTOGRAPHY / 24 FRAMES</span></div>
+  <div class="hint">MOVE · CLICK</div>
+  <div class="mid">
+    <p>想了很久，我不知道还能给你什么。</p>
+    <p>那就把我的眼睛送给你吧。</p>
+    <p>这就是我眼里看到的世界。</p>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="bot">
+    <div>作品视觉主角 / 代号：<b>dongxinyi1005</b></div>
+    <div>制作者 / 视觉呈现：<b>Shuqi Yin</b></div>
+  </div>
+</div>
+<script>
+(function(){
+var dots=document.getElementById('dots');
+for(var d=0;d<24;d++){var s=document.createElement('span');s.textContent='◉';s.style.animationDelay=(d*0.13)+'s';dots.appendChild(s);}
+var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var PAL=['rgba(140,170,255,0)','rgba(140,170,255,.14)','rgba(140,170,255,.25)','rgba(150,180,255,.38)','rgba(170,195,255,.52)','rgba(200,215,255,.7)','#fff3f7','#ffb5d3','#c9b8ff','#2a1a8f','#ffffff','#ff8fbf','#bcd0ff','#8a6cff'];
+var W,H,fs,cw,chh,cols,rows,cx,cy,EW,EH0,C,K,TZ={l:0,r:0,t:1e9,b:1e9};
+var mx=-999,my=-999,lastMove=-99,ox=0,oy=0,bs=-9,nb=3.5,rip=[];
+function resize(){
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  fs=W<700?9.5:Math.max(10,Math.min(14,W/108));
+  ctx.font=fs+'px ui-monospace,Menlo,Consolas,"Courier New",monospace';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  cw=ctx.measureText('M').width;chh=fs*1.25;
+  cols=Math.ceil(W/cw);rows=Math.ceil(H/chh);
+  C=new Array(cols*rows);K=new Uint8Array(cols*rows);
+  cx=W/2;
+  var tb=document.querySelector('.top').getBoundingClientRect(),md=document.querySelector('.mid').getBoundingClientRect(),dt=dots.getBoundingClientRect();
+  var aT=tb.bottom+10,aB=md.top-4;if(aB-aT<120){aT=H*.04;aB=H*.55;}
+  EW=Math.max(50,Math.min(W*(W<700?0.42:0.36),H*0.42,(aB-aT)/1.3));EH0=EW*0.5;cy=(aT+aB)/2;
+  var ps=document.querySelectorAll('.mid p'),pl=1e9,pr=0;
+  for(var q2=0;q2<ps.length;q2++){var r2=ps[q2].getBoundingClientRect();pl=Math.min(pl,r2.left);pr=Math.max(pr,r2.right);}
+  TZ={l:pl,r:pr,t:md.top,b:(dt.height?dt.top-6:md.bottom)};
+}
+addEventListener('resize',resize);resize();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(resize);
+addEventListener('load',resize);
+addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;lastMove=T;});
+addEventListener('pointerdown',function(e){mx=e.clientX;my=e.clientY;lastMove=T;bs=T;rip.push({x:e.clientX,y:e.clientY,t:T});if(rip.length>5)rip.shift();});
+function hash(i,j){var s=Math.sin(i*127.1+j*311.7)*43758.5453;return s-Math.floor(s);}
+function cl(v,a,b){return v<a?a:v>b?b:v;}
+function put(i,j,ch,c){if(i>=0&&i<cols&&j>=0&&j<rows){C[j*cols+i]=ch;K[j*cols+i]=c;}}
+var T=RM?10:0,t0=null;
+var RAMP=' .·:+*',IR='·:-=+*#%',SC=' .\'·:',EYES=['◦','○','◎','◉','◎','○'],ORB='TE DOY MIS OJOS ✦ ',SP=['·','+','✦','+'];
+var SPK=[[.1,.2],[.9,.26],[.17,.6],[.84,.58],[.5,.05],[.3,.12],[.72,.1],[.06,.42],[.94,.46]];
+function lid(t,o){var q=1-t*t,tl=t*EW*0.05;return{up:-EH0*o*Math.pow(q,.8)-tl,lo:EH0*.8*o*Math.pow(q,.9)-tl,tl:tl};}
+function frame(ms){
+  if(t0===null)t0=ms;
+  T=(ms-t0)/1000+(RM?10:0);
+  var intro=cl(T/3,0,1),ei=intro*intro*(3-2*intro),RR=ei*Math.hypot(W,H)*0.7;
+  var oo=cl((T-0.8)/2,0,1);oo=oo*oo*(3-2*oo);
+  if(T>nb){bs=T;nb=T+3+Math.random()*3;}
+  var b=T-bs,blink=(b>=0&&b<0.28)?Math.sin(Math.PI*b/0.28):0;
+  var open=oo*(1-blink*0.97);
+  var tx,ty;
+  if(T-lastMove>3.5){tx=Math.sin(T*.5)*EW*.22;ty=Math.sin(T*.8)*EH0*.12;}
+  else{tx=cl((mx-cx)*.35,-EW*.34,EW*.34);ty=cl((my-cy)*.22,-EH0*.22,EH0*.22);}
+  ox+=(tx-ox)*.09;oy+=(ty-oy)*.09;
+  var R=EH0*1.06,n=cols*rows,i,j,k,idx,px,py;
+  for(k=0;k<n;k++){C[k]='';K[k]=0;}
+  /* background field */
+  for(j=0;j<rows;j++){py=(j+.5)*chh;
+    for(i=0;i<cols;i++){px=(i+.5)*cw;idx=j*cols+i;
+      var dc=Math.hypot(px-cx,py-cy);
+      if(dc>RR)continue;
+      if(dc>RR-50&&ei<1){C[idx]='01·:+*'.charAt((Math.random()*6)|0);K[idx]=5;continue;}
+      var v=Math.sin(px*.011+T*.7)+Math.sin(py*.016-T*.55)+Math.sin((px*.6+py)*.008+T*.4);
+      var nn=(v+3)/6,dm=Math.hypot(px-mx,py-my);
+      nn+=.5*Math.exp(-dm/140)*(.5+.5*Math.sin(dm*.06-T*4));
+      for(k=0;k<rip.length;k++){var rr=rip[k],ag=T-rr.t;if(ag<3){var dd=Math.hypot(px-rr.x,py-rr.y);nn+=.9*Math.exp(-Math.pow((dd-ag*520)/34,2))*Math.exp(-ag*1.1);}}
+      var ddx=Math.max(TZ.l-px,0,px-TZ.r),ddy=Math.max(TZ.t-py,0,py-TZ.b),fz=.35+.65*cl((Math.hypot(ddx,ddy)-8)/46,0,1);var L=Math.floor(cl((nn-.5)*2.2*fz,0,.999)*6);
+      if(L>0){C[idx]=RAMP.charAt(L);K[idx]=L;}
+      var h=hash(i,j);
+      if(h<.007&&fz>.7){C[idx]=EYES[Math.floor(T*1.4+h*900)%6];K[idx]=12;}
+    }}
+  /* orbit text */
+  if(ei>.55){
+    var rx=EW*1.12,ry=EW*.6,N=Math.floor(Math.PI*(rx+ry)*1.5/cw*.62);
+    for(k=0;k<N;k++){var th=k/N*Math.PI*2+T*.1,ox2=cx+rx*Math.cos(th),oy2=cy+ry*Math.sin(th);
+      if(Math.hypot(ox2-cx,oy2-cy)>RR)continue;
+      put(Math.floor(ox2/cw),Math.floor(oy2/chh),ORB.charAt(k%ORB.length),Math.sin(th)>0?7:3);}
+  }
+  /* eye interior */
+  var i0=Math.floor((cx-EW)/cw),i1=Math.ceil((cx+EW)/cw),j0=Math.floor((cy-EH0*1.1)/chh),j1=Math.ceil((cy+EH0*.8)/chh);
+  var hx=cx+ox-R*.38,hy=cy+oy-R*.42;
+  if(oo>0.01)for(j=j0;j<=j1;j++){py=(j+.5)*chh;
+    for(i=i0;i<=i1;i++){px=(i+.5)*cw;var t=(px-cx)/EW;if(t<=-1||t>=1)continue;
+      if(Math.hypot(px-cx,py-cy)>RR)continue;
+      var ld=lid(t,open),pyy=py-cy;
+      if(pyy<ld.up||pyy>ld.lo)continue;
+      var ix=px-(cx+ox),iy=py-(cy+oy),r=Math.hypot(ix,iy),ch,col;
+      if(r<R){
+        var rn=r/R,a=Math.atan2(iy,ix);
+        if(Math.hypot(px-hx,py-hy)<R*.27||Math.hypot(px-(cx+ox+R*.42),py-(cy+oy+R*.4))<R*.11){ch='@';col=10;}
+        else if(Math.hypot(ix*1.2,iy)<R*.3){ch=r<R*.18?'@':'%';col=9;}
+        else if(rn>.9){ch='o';col=13;}
+        else{var st=.5+.5*Math.sin(a*18+rn*6+Math.sin(a*3+T)*1.5);
+          var ii=Math.floor(cl(st*.6+(1-rn)*.5,0,.99)*IR.length);ch=IR.charAt(ii);
+          var g=(iy/R+1)/2;col=g<.3?13:g<.5?8:g<.72?7:6;if(hash(i,j)>.93&&Math.sin(T*3+i*j)>.5){ch='*';col=10;}}
+      }else{
+        var u=(pyy-ld.up)/(ld.lo-ld.up+.0001),edge=Math.min(u,1-u)*2;
+        var s=.5+.5*Math.sin(px*.05+py*.07+T*1.5);
+        var si=Math.floor(cl(s*2.2+(1-Math.min(edge*2,1))*2,0,4.99));
+        ch=SC.charAt(si);col=edge<.35?7:6;
+      }
+      put(i,j,ch,col);
+    }}
+  /* lid lines + crease */
+  for(i=i0;i<=i1;i++){px=(i+.5)*cw;var t2=(px-cx)/EW;if(t2<=-1||t2>=1||Math.hypot(px-cx,0)>RR+1e3)continue;
+    var A=lid(t2,open),B=lid(t2+.02,open),s1=(B.up-A.up)/(.02*EW),s2=(B.lo-A.lo)/(.02*EW);
+    var gc=function(s){return Math.abs(s)<.35?'=':(s>0?'\\':'/');};
+    if(Math.hypot(px-cx,0)<RR){
+      put(i,Math.floor((cy+A.up)/chh),gc(s1),7);
+      put(i,Math.floor((cy+A.lo)/chh),Math.abs(s2)<.35?'~':gc(s2),6);if(open>.3&&i%2===0)put(i,Math.floor((cy+A.lo)/chh)-1,'.',10);
+      if(open>.3){put(i,Math.floor((cy+A.up*1.55-EH0*.1)/chh),'~',8);}
+    }}
+  /* lashes */
+  if(oo>.02){var NL=16;
+    for(k=0;k<NL;k++){var tl=-.84+k*(1.78/(NL-1)),lp=lid(tl,open);
+      var bx=cx+tl*EW,by=cy+lp.up,ang=tl*.95+.1,
+      len=EW*(.04+.09*(.5+.5*tl))*(.85+.3*hash(k,7))*(.55+.45*open),step=chh*.8,cnt=Math.max(1,Math.floor(len/step)),x=bx,y=by;
+      for(var m=0;m<cnt;m++){var an=ang*(1+m/cnt*1.1);x+=Math.sin(an)*step;y-=Math.cos(an)*step;
+        var lc=Math.abs(an)<.28?'|':(an>0?'/':'\\');
+        put(Math.floor(x/cw),Math.floor(y/chh),lc,m>cnt-2?10:7);}
+    }}
+  /* sparkles */
+  for(k=0;k<SPK.length;k++){if(ei<.8)break;var sp=SPK[k];
+    put(Math.floor(sp[0]*cols),Math.floor(sp[1]*rows),SP[Math.floor(T*1.3+k*1.7)%4],10);}
+  /* draw */
+  ctx.clearRect(0,0,W,H);var last=-1;
+  for(j=0;j<rows;j++){py=(j+.5)*chh;
+    for(i=0;i<cols;i++){idx=j*cols+i;var c=C[idx];if(!c||c===' ')continue;
+      if(K[idx]!==last){last=K[idx];ctx.fillStyle=PAL[last];}
+      ctx.fillText(c,(i+.5)*cw,py);}}
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+<style>.photo-placeholder{position:relative;overflow:hidden;color:rgba(95,99,87,.42);display:grid!important;place-items:center;min-height:clamp(150px,28vh,360px)}.photo-placeholder span{display:none}.em{min-height:clamp(150px,28vh,360px);background:rgba(132,137,123,.08)!important}</style><script>(function(){let sx=0,sy=0;addEventListener("keydown",function(e){if(["ArrowRight","ArrowLeft","PageDown","PageUp"].includes(e.key)){e.preventDefault();parent.postMessage({type:"move",dir:(e.key==="ArrowRight"||e.key==="PageDown")?1:-1},"*")}});addEventListener("message",e=>{if(e.data?.type==="lang"){let want={en:["EN"],es:["ES"],zh:["中文"]}[e.data.lang];for(let b of document.querySelectorAll("button")){if(want.includes((b.innerText||b.textContent).trim())){b.click();break}}}});new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches?.("img")){let d=document.createElement("div");d.className="photo-placeholder";d.setAttribute("role","img");d.style.cssText="min-height:clamp(150px,28vh,360px);width:100%;background:rgba(132,137,123,.08);border:1px solid rgba(128,128,112,.22)";n.replaceWith(d)}n.querySelectorAll?.("img").forEach(im=>{let d=document.createElement("div");d.className="photo-placeholder";d.setAttribute("role","img");d.style.cssText="min-height:clamp(150px,28vh,360px);width:100%;background:rgba(132,137,123,.08);border:1px solid rgba(128,128,112,.22)";im.replaceWith(d)})}}))).observe(document.documentElement,{childList:true,subtree:true})})();</script><script>(function(){const D={"想了很久，我不知道还能给你什么。":["I have thought for a long time, and I do not know what else I can give you.","Lo he pensado mucho y no sé qué más puedo darte."],"那就把我的眼睛送给你吧。":["Then I will give you my eyes.","Entonces te daré mis ojos."],"这就是我眼里看到的世界。":["This is the world as I see it.","Este es el mundo que veo."],"作品视觉主角 / 代号：":["Visual subject / alias:","Protagonista visual / seudónimo:"],"制作者 / 视觉呈现：":["Creator / visual presentation:","Creación / presentación visual:"],"PHOTOGRAPHY / 24 FRAMES":["PHOTOGRAPHY / 24 FRAMES","FOTOGRAFÍA / 24 FOTOGRAMAS"],"MOVE · CLICK":["MOVE · CLICK","MOVER · HACER CLIC"]};function apply(l){let lang=l||"en",ix=lang==="en"?0:1;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){let raw=n.nodeValue,t=raw.trim();for(const [zh,p] of Object.entries(D)){const options=[zh,p[0],p[1]],to=lang==="zh"?zh:p[ix];if(options.includes(t)){n.nodeValue=raw.replace(t,to);break}}}document.documentElement.lang=lang==="zh"?"zh-CN":lang}addEventListener("message",e=>{if(e.data?.type==="lang")setTimeout(()=>apply(e.data.lang),80)})})();</script><script>(function(){const fire=(type,t)=>{const el=document.elementFromPoint(t.clientX,t.clientY)||document.body;try{el.dispatchEvent(new PointerEvent(type,{clientX:t.clientX,clientY:t.clientY,bubbles:true,cancelable:true,pointerId:(t.identifier||1)+2,pointerType:'touch',isPrimary:true,pressure:0.5}))}catch(e){}};addEventListener('touchstart',e=>{for(const t of e.touches)fire('pointerdown',t);for(const t of e.changedTouches)fire('pointermove',t)},{passive:true});addEventListener('touchmove',e=>{for(const t of e.touches)fire('pointermove',t)},{passive:true});addEventListener('touchend',e=>{for(const t of e.changedTouches)fire('pointerup',t)},{passive:true})})();</script></body>
+</html>
