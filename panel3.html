@@ -240,6 +240,9 @@ d.addEventListener('pointercancel',()=>{dragging=false;dg.style.transition='';di
 #siteMenu{position:fixed;z-index:2147480001;inset:0;display:none;background:#0a0d0ccc;backdrop-filter:blur(8px);padding:64px 18px 90px;overflow:auto}
 #siteMenu.on{display:block}
 #siteMenu ul{list-style:none;margin:0 auto;padding:0;max-width:420px;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+#siteLang{max-width:420px;margin:0 auto 16px;display:flex;gap:8px;justify-content:center;font:13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+#siteLang button{flex:1;padding:10px 0;border-radius:10px;border:1px solid #ffffff33;background:#ffffff0f;color:#ddd;cursor:pointer}
+#siteLang button.on{border-color:#e43c42;background:#e43c4226;color:#fff}
 #siteMenu li{margin:7px 0}
 #siteMenu a{display:block;color:#eee;text-decoration:none;padding:13px 15px;border:1px solid #ffffff2b;border-radius:12px;background:#ffffff0f}
 #siteMenu a.cur{border-color:#e43c42;background:#e43c4222;color:#fff}
@@ -251,5 +254,11 @@ d.addEventListener('pointercancel',()=>{dragging=false;dg.style.transition='';di
   <span class="cnt">4 / 7</span>
   <a href="panel4.html" aria-label="Next">&#8250;</a>
 </div>
-<div id="siteMenu"><button class="x" id="siteClose" type="button">&#215;</button><ul><li><a href="index.html">1. Te doy mis ojos</a></li><li><a href="panel1.html">2. One Mood, One Pair of Eyes</a></li><li><a href="panel2.html">3. 乌鸦</a></li><li><a class="cur" href="panel3.html">4. Light &amp; Fragments</a></li><li><a href="panel4.html">5. 暖梦</a></li><li><a href="panel5.html">6. 水波纹</a></li><li><a href="panel6.html">7. Cold Snow</a></li></ul></div>
-<script>(function(){var m=document.getElementById('siteMenu');document.getElementById('siteOpen').onclick=function(){m.classList.add('on')};document.getElementById('siteClose').onclick=function(){m.classList.remove('on')};m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('on')});document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.remove('on')});})();</script><script>try{console.log("build v8 · no-iframe")}catch(e){}</script></body></html>
+<div id="siteMenu"><button class="x" id="siteClose" type="button">&#215;</button><div id="siteLang"><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button><button type="button" data-l="es">ES</button></div><ul><li><a href="index.html">1. Te doy mis ojos</a></li><li><a href="panel1.html">2. One Mood, One Pair of Eyes</a></li><li><a href="panel2.html">3. 乌鸦</a></li><li><a class="cur" href="panel3.html">4. Light &amp; Fragments</a></li><li><a href="panel4.html">5. 暖梦</a></li><li><a href="panel5.html">6. 水波纹</a></li><li><a href="panel6.html">7. Cold Snow</a></li></ul></div>
+<script>(function(){var m=document.getElementById('siteMenu');document.getElementById('siteOpen').onclick=function(){m.classList.add('on')};document.getElementById('siteClose').onclick=function(){m.classList.remove('on')};m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('on')});document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.remove('on')});})();
+(function(){var K='tdmo-lang',bs=document.querySelectorAll('#siteLang button');
+function cur(){try{return localStorage.getItem(K)||'zh'}catch(e){return 'zh'}}
+function paint(){for(var i=0;i<bs.length;i++){bs[i].classList.toggle('on',bs[i].getAttribute('data-l')===cur())}}
+for(var i=0;i<bs.length;i++){(function(b){b.onclick=function(){try{localStorage.setItem(K,b.getAttribute('data-l'))}catch(e){};try{window.postMessage({type:'lang',lang:b.getAttribute('data-l')},'*')}catch(e){};paint()}})(bs[i])}
+paint();var L0=null;try{L0=localStorage.getItem(K)}catch(e){}
+if(L0){setTimeout(function(){try{window.postMessage({type:'lang',lang:L0},'*')}catch(e){}},260)}})();</script><script>try{console.log("build v8 · no-iframe")}catch(e){}</script></body></html>
