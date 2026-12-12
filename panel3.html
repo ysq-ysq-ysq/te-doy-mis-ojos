@@ -233,16 +233,15 @@ d.addEventListener('pointerup',()=>{dragging=false;dg.style.transition='';if(mov
 d.addEventListener('pointercancel',()=>{dragging=false;dg.style.transition='';dialSync()});dialSync()})();
 
 </script><style>.photo-placeholder{position:relative;overflow:hidden;color:rgba(95,99,87,.42);display:grid!important;place-items:center;min-height:clamp(150px,28vh,360px)}.photo-placeholder span{display:none}.em{min-height:clamp(150px,28vh,360px);background:rgba(132,137,123,.08)!important}</style><script>(function(){let sx=0,sy=0;addEventListener("keydown",function(e){if(["ArrowRight","ArrowLeft","PageDown","PageUp"].includes(e.key)){e.preventDefault();parent.postMessage({type:"move",dir:(e.key==="ArrowRight"||e.key==="PageDown")?1:-1},"*")}});addEventListener("message",e=>{if(e.data?.type==="lang"){let want={en:["EN"],es:["ES"],zh:["中文"]}[e.data.lang];for(let b of document.querySelectorAll("button")){if(want.includes((b.innerText||b.textContent).trim())){b.click();break}}}});new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches?.("img")){let d=document.createElement("div");d.className="photo-placeholder";d.setAttribute("role","img");d.style.cssText="min-height:clamp(150px,28vh,360px);width:100%;background:rgba(132,137,123,.08);border:1px solid rgba(128,128,112,.22)";n.replaceWith(d)}n.querySelectorAll?.("img").forEach(im=>{let d=document.createElement("div");d.className="photo-placeholder";d.setAttribute("role","img");d.style.cssText="min-height:clamp(150px,28vh,360px);width:100%;background:rgba(132,137,123,.08);border:1px solid rgba(128,128,112,.22)";im.replaceWith(d)})}}))).observe(document.documentElement,{childList:true,subtree:true})})();</script><script>(function(){const fire=(type,t)=>{const el=document.elementFromPoint(t.clientX,t.clientY)||document.body;try{el.dispatchEvent(new PointerEvent(type,{clientX:t.clientX,clientY:t.clientY,bubbles:true,cancelable:true,pointerId:(t.identifier||1)+2,pointerType:'touch',isPrimary:true,pressure:0.5}))}catch(e){}};addEventListener('touchstart',e=>{for(const t of e.touches)fire('pointerdown',t);for(const t of e.changedTouches)fire('pointermove',t)},{passive:true});addEventListener('touchmove',e=>{for(const t of e.touches)fire('pointermove',t)},{passive:true});addEventListener('touchend',e=>{for(const t of e.changedTouches)fire('pointerup',t)},{passive:true})})();</script><style>
-#sitenav{position:fixed;z-index:2147480000;right:12px;bottom:12px;display:flex;align-items:center;gap:1px;background:#17201fd9;border:1px solid #ffffff45;border-radius:22px;padding:3px 5px;backdrop-filter:blur(10px);font:12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#fff;box-shadow:0 6px 20px #0005}
-#sitenav a,#sitenav button{color:#fff;text-decoration:none;background:transparent;border:0;padding:8px 10px;border-radius:18px;font:inherit;cursor:pointer;line-height:1}
+#sitenav{position:fixed;z-index:2147480000;right:10px;bottom:12px;display:flex;align-items:center;gap:1px;background:#17201fe6;border:1px solid #ffffff45;border-radius:22px;padding:3px 5px;backdrop-filter:blur(10px);font:12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#fff;box-shadow:0 6px 20px #0005}
+#sitenav a,#sitenav button{color:#fff;text-decoration:none;background:transparent;border:0;padding:8px 8px;border-radius:18px;font:inherit;cursor:pointer;line-height:1}
 #sitenav a:active,#sitenav button:active{background:#ffffff30}
-#sitenav .cnt{opacity:.62;font-size:10px;letter-spacing:.08em;padding:0 6px;font-variant-numeric:tabular-nums}
+#sitenav .lb{font-size:10.5px;letter-spacing:.03em;opacity:.62;padding:7px 5px}
+#sitenav .lb.on{opacity:1;background:#ffffff29}
+#sitenav .cnt{opacity:.6;font-size:10px;letter-spacing:.06em;padding:0 4px;font-variant-numeric:tabular-nums}
 #siteMenu{position:fixed;z-index:2147480001;inset:0;display:none;background:#0a0d0ccc;backdrop-filter:blur(8px);padding:64px 18px 90px;overflow:auto}
 #siteMenu.on{display:block}
 #siteMenu ul{list-style:none;margin:0 auto;padding:0;max-width:420px;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-#siteLang{max-width:420px;margin:0 auto 16px;display:flex;gap:8px;justify-content:center;font:13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-#siteLang button{flex:1;padding:10px 0;border-radius:10px;border:1px solid #ffffff33;background:#ffffff0f;color:#ddd;cursor:pointer}
-#siteLang button.on{border-color:#e43c42;background:#e43c4226;color:#fff}
 #siteMenu li{margin:7px 0}
 #siteMenu a{display:block;color:#eee;text-decoration:none;padding:13px 15px;border:1px solid #ffffff2b;border-radius:12px;background:#ffffff0f}
 #siteMenu a.cur{border-color:#e43c42;background:#e43c4222;color:#fff}
@@ -250,15 +249,24 @@ d.addEventListener('pointercancel',()=>{dragging=false;dg.style.transition='';di
 </style>
 <div id="sitenav">
   <a href="panel2.html" aria-label="Previous">&#8249;</a>
-  <button id="siteOpen" type="button">&#9776;</button>
-  <span class="cnt">4 / 7</span>
+  <button id="siteOpen" type="button" aria-label="Menu">&#9776;</button>
+  <span class="cnt">4/7</span>
+  <a class="lb" data-l="en" role="button" tabindex="0">EN</a>
+  <a class="lb" data-l="zh" role="button" tabindex="0">中文</a>
+  <a class="lb" data-l="es" role="button" tabindex="0">ES</a>
   <a href="panel4.html" aria-label="Next">&#8250;</a>
 </div>
-<div id="siteMenu"><button class="x" id="siteClose" type="button">&#215;</button><div id="siteLang"><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button><button type="button" data-l="es">ES</button></div><ul><li><a href="index.html">1. Te doy mis ojos</a></li><li><a href="panel1.html">2. One Mood, One Pair of Eyes</a></li><li><a href="panel2.html">3. 乌鸦</a></li><li><a class="cur" href="panel3.html">4. Light &amp; Fragments</a></li><li><a href="panel4.html">5. 暖梦</a></li><li><a href="panel5.html">6. 水波纹</a></li><li><a href="panel6.html">7. Cold Snow</a></li></ul></div>
+<div id="siteMenu"><button class="x" id="siteClose" type="button">&#215;</button><ul><li><a data-i="0" href="index.html">1. Te doy mis ojos</a></li><li><a data-i="1" href="panel1.html">2. One Mood, One Pair of Eyes</a></li><li><a data-i="2" href="panel2.html">3. 乌鸦</a></li><li><a class="cur" data-i="3" href="panel3.html">4. Light &amp; Fragments</a></li><li><a data-i="4" href="panel4.html">5. 暖梦</a></li><li><a data-i="5" href="panel5.html">6. 水波纹</a></li><li><a data-i="6" href="panel6.html">7. Cold Snow</a></li></ul></div>
 <script>(function(){var m=document.getElementById('siteMenu');document.getElementById('siteOpen').onclick=function(){m.classList.add('on')};document.getElementById('siteClose').onclick=function(){m.classList.remove('on')};m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('on')});document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.remove('on')});})();
-(function(){var K='tdmo-lang',bs=document.querySelectorAll('#siteLang button');
+(function(){var K='tdmo-lang';
+var T={zh:['Te doy mis ojos','一种心境，一双眼睛','乌鸦','光影与碎片','暖梦','水波纹','冷雪'],
+en:['Te doy mis ojos','One Mood, One Pair of Eyes','The Raven','Light & Fragments','Warm Dreams','Water Ripples','Cold Snow'],
+es:['Te doy mis ojos','Un ánimo, un par de ojos','El cuervo','Luz y fragmentos','Sueños cálidos','Ondas de agua','Nieve fría']};
+var bs=document.querySelectorAll('#sitenav .lb'),links=document.querySelectorAll('#siteMenu a[data-i]');
 function cur(){try{return localStorage.getItem(K)||'zh'}catch(e){return 'zh'}}
-function paint(){for(var i=0;i<bs.length;i++){bs[i].classList.toggle('on',bs[i].getAttribute('data-l')===cur())}}
-for(var i=0;i<bs.length;i++){(function(b){b.onclick=function(){try{localStorage.setItem(K,b.getAttribute('data-l'))}catch(e){};try{window.postMessage({type:'lang',lang:b.getAttribute('data-l')},'*')}catch(e){};paint()}})(bs[i])}
+function paint(){var l=cur(),i;for(i=0;i<bs.length;i++){bs[i].classList.toggle('on',bs[i].getAttribute('data-l')===l)}
+for(i=0;i<links.length;i++){var k=+links[i].getAttribute('data-i');links[i].textContent=(k+1)+'. '+T[l][k]}}
+function setL(l){try{localStorage.setItem(K,l)}catch(e){};try{window.postMessage({type:'lang',lang:l},'*')}catch(e){};paint()}
+for(var i=0;i<bs.length;i++){(function(b){b.addEventListener('click',function(){setL(b.getAttribute('data-l'))})})(bs[i])}
 paint();var L0=null;try{L0=localStorage.getItem(K)}catch(e){}
-if(L0){setTimeout(function(){try{window.postMessage({type:'lang',lang:L0},'*')}catch(e){}},260)}})();</script><script>try{console.log("build v8 · no-iframe")}catch(e){}</script></body></html>
+if(L0){setTimeout(function(){try{window.postMessage({type:'lang',lang:L0},'*')}catch(e){}},300)}})();</script><script>try{console.log("build v8 · no-iframe")}catch(e){}</script></body></html>
